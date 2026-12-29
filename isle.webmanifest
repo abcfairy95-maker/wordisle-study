@@ -1,0 +1,1 @@
+{"id": "./install.html", "name": "词屿英语", "short_name": "词屿", "lang": "zh-CN", "start_url": "./", "scope": "./", "display": "standalone", "theme_color": "#495e7c", "background_color": "#f2f5f9", "icons": [{"src": "./icon.png", "sizes": "192x192", "type": "image/png"}, {"src": "./logo.png", "sizes": "512x512", "type": "image/png"}]}

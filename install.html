@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>词屿英语 · 打开与下载</title><link rel="manifest" href="./isle.webmanifest"><link rel="apple-touch-icon" href="./apple.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="词屿"><style>
+*{box-sizing:border-box}body{margin:0;background:#eff2f7;color:#263951;font:16px/1.65 system-ui,sans-serif}main{max-width:840px;padding:22px;margin:auto}header{display:flex;align-items:center;gap:10px;font-weight:bold}header a{margin-left:auto;font-size:14px}header img{border-radius:12px}section{padding:26px;background:linear-gradient(120deg,#fff,#dbe5f1);border-radius:24px;margin:24px 0}h1{font-size:30px;margin:0 0 6px}h2{font-size:19px;margin:4px 0}p{margin:6px 0 16px}a{color:#425e81}a.btn,button{font:inherit;border:1px solid #c5d2e1;border-radius:14px;display:inline-block;padding:11px 16px;color:#334e70;text-decoration:none;background:white;margin:3px 4px 3px 0;cursor:pointer}a.main{background:#425e81;color:white}article{padding:20px;background:white;border-radius:18px;margin:10px 0}small{display:block;color:#516880}#wx{background:#fff6de;padding:16px;border-radius:12px}button[hidden]{display:none}@media(max-width:450px){main{padding:14px}section{padding:19px}h1{font-size:25px}.btn{font-size:15px!important;padding:10px!important}}</style></head>
+<body><main><header><img src="./icon.png" width="42" height="42" alt="">词屿英语<a href="https://wordisle-public.vercel.app/install.html">切换备用站</a></header>
+<section><h1>打开词屿，继续学习</h1><p>免登录 · 可直接做题</p><a class="btn main" href="./">开始完整练习</a><a class="btn" href="./go/">手机课程</a><button hidden id="install">安装网页应用</button></section>
+<p id="wx">微信里下载没反应？点右上角「···」，选择用浏览器打开。苹果用户请用 Safari。</p>
+<article><h2>iPhone 与 iPad</h2><p>在 Safari 打开完整练习，点「分享」→「添加到主屏幕」→「添加」。首次联网打开并等待加载完成。</p><a class="btn" href="./">打开练习页</a><small>保存的是网页应用，苹果设备不能安装 APK。</small></article>
+<article><h2>安卓手机与平板</h2><p>可直接使用网页版，或下载安卓 8.0 及以上系统的公开版。仅含公开课程，与原个人版分开安装。</p><a class="btn main" href="./WordIsle-public.apk" download>下载安卓 APK · 6.4 MB</a></article>
+<article><h2>Windows、Mac 与 Linux 电脑</h2><p>下载后解压 ZIP，双击 WordIsle.html，用浏览器学习。也可以在支持安装的浏览器中使用「安装应用」。</p><a class="btn main" href="./WordIsle-offline.zip" download>下载离线版 · 6.4 MB</a></article>
+<small>进度保存在当前浏览器或应用中。换设备、换网址或换版本后，学习记录可能不同。离线使用时，联网同步与部分语音功能不可用。</small></main>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(function(){});
+var prompt31,button31=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();prompt31=e;button31.hidden=false});
+button31.onclick=function(){if(prompt31){prompt31.prompt();button31.hidden=true;prompt31=null}};
+</script></body></html>
