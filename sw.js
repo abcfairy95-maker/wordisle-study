@@ -1,4 +1,4 @@
-const wiCache='wi-public-30', wiBase=self.registration.scope
+const wiCache='wi-public-32', wiBase=self.registration.scope
 const wiFiles=['install.html','isle.webmanifest','apple.png','icon.png','logo.png','','index.html','go/','go/index.html','mobile.html','study29.js','study.html','lite.html']
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
