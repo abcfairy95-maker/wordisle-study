@@ -87,6 +87,135 @@ function launch100(n,part=0,group=-1){
  const todo=words.filter(k=>!p.done['0'+k])
  return load(title,group>=0?group%5:0,group>=0||!todo.length?words:todo,false,10)
 }
+const degrees34=[["good", "better", "best", "好的"], ["well", "better", "best", "好地；健康的"], ["bad", "worse", "worst", "坏的"], ["badly", "worse", "worst", "糟糕地"], ["many", "more", "most", "多，接可数复数"], ["much", "more", "most", "多，接不可数"], ["few", "fewer", "fewest", "少，接可数复数"], ["little", "less", "least", "少，接不可数"], ["far", "farther", "farthest", "远，距离"], ["far", "further", "furthest", "距离或程度"], ["old", "older", "oldest", "年龄或年代"], ["old", "elder", "eldest", "家庭长幼"], ["late", "later", "latest", "晚；最新"], ["near", "nearer", "nearest", "近"], ["small", "smaller", "smallest", "小，尺寸"], ["big", "bigger", "biggest", "大，双写 g"], ["happy", "happier", "happiest", "快乐"], ["easy", "easier", "easiest", "容易"], ["early", "earlier", "earliest", "早"], ["interesting", "more interesting", "most interesting", "有趣"], ["important", "more important", "most important", "重要"], ["difficult", "more difficult", "most difficult", "困难"], ["useful", "more useful", "most useful", "有用"], ["tall", "taller", "tallest", "高"], ["short", "shorter", "shortest", "短"], ["long", "longer", "longest", "长"], ["fast", "faster", "fastest", "快"], ["slow", "slower", "slowest", "慢"], ["strong", "stronger", "strongest", "强"], ["weak", "weaker", "weakest", "弱"], ["young", "younger", "youngest", "年轻"], ["rich", "richer", "richest", "富有"], ["poor", "poorer", "poorest", "贫穷"], ["high", "higher", "highest", "高"], ["low", "lower", "lowest", "低"], ["deep", "deeper", "deepest", "深"], ["cheap", "cheaper", "cheapest", "便宜"], ["clean", "cleaner", "cleanest", "干净"], ["dark", "darker", "darkest", "黑暗"], ["bright", "brighter", "brightest", "明亮"], ["warm", "warmer", "warmest", "暖和"], ["cold", "colder", "coldest", "寒冷"], ["cool", "cooler", "coolest", "凉爽"], ["light", "lighter", "lightest", "轻"], ["soft", "softer", "softest", "柔软"], ["hard", "harder", "hardest", "努力或坚硬"], ["kind", "kinder", "kindest", "友好"], ["smart", "smarter", "smartest", "聪明"], ["quick", "quicker", "quickest", "迅速"], ["thick", "thicker", "thickest", "厚"], ["thin", "thinner", "thinnest", "薄或瘦"], ["new", "newer", "newest", "新"], ["fresh", "fresher", "freshest", "新鲜"], ["sharp", "sharper", "sharpest", "锋利"], ["sweet", "sweeter", "sweetest", "甜"], ["loud", "louder", "loudest", "大声"], ["quiet", "quieter", "quietest", "安静"], ["clear", "clearer", "clearest", "清晰"], ["close", "closer", "closest", "近"], ["brave", "braver", "bravest", "勇敢"], ["large", "larger", "largest", "大"], ["nice", "nicer", "nicest", "好"], ["safe", "safer", "safest", "安全"], ["wide", "wider", "widest", "宽"], ["fine", "finer", "finest", "好"], ["strange", "stranger", "strangest", "奇怪"], ["wise", "wiser", "wisest", "明智"], ["simple", "simpler", "simplest", "简单"], ["gentle", "gentler", "gentlest", "温和"], ["polite", "politer", "politest", "有礼貌"], ["rude", "ruder", "rudest", "粗鲁"], ["true", "truer", "truest", "真实"], ["rare", "rarer", "rarest", "罕见"], ["cute", "cuter", "cutest", "可爱"], ["pale", "paler", "palest", "苍白"], ["free", "freer", "freest", "自由"], ["ripe", "riper", "ripest", "成熟"], ["hot", "hotter", "hottest", "热"], ["wet", "wetter", "wettest", "湿"], ["sad", "sadder", "saddest", "悲伤"], ["fat", "fatter", "fattest", "胖"], ["fit", "fitter", "fittest", "健康的"], ["slim", "slimmer", "slimmest", "苗条"], ["red", "redder", "reddest", "红色"], ["mad", "madder", "maddest", "生气"], ["glad", "gladder", "gladdest", "高兴"], ["flat", "flatter", "flattest", "平坦"], ["busy", "busier", "busiest", "忙碌"], ["heavy", "heavier", "heaviest", "重"], ["funny", "funnier", "funniest", "有趣"], ["healthy", "healthier", "healthiest", "健康"], ["hungry", "hungrier", "hungriest", "饿"], ["lucky", "luckier", "luckiest", "幸运"], ["lazy", "lazier", "laziest", "懒惰"], ["noisy", "noisier", "noisiest", "吵闹"], ["pretty", "prettier", "prettiest", "漂亮"], ["friendly", "friendlier", "friendliest", "友好"], ["dirty", "dirtier", "dirtiest", "脏"], ["dry", "dryer", "dryest", "干燥"], ["angry", "angrier", "angriest", "生气"], ["tidy", "tidier", "tidiest", "整洁"], ["cloudy", "cloudier", "cloudiest", "多云"], ["sunny", "sunnier", "sunniest", "晴朗"], ["chilly", "chillier", "chilliest", "寒冷"], ["silly", "sillier", "silliest", "愚蠢"], ["lovely", "lovelier", "loveliest", "可爱"], ["ugly", "uglier", "ugliest", "丑"], ["beautiful", "more beautiful", "most beautiful", "美丽"], ["expensive", "more expensive", "most expensive", "昂贵"], ["popular", "more popular", "most popular", "受欢迎"], ["careful", "more careful", "most careful", "细心"], ["dangerous", "more dangerous", "most dangerous", "危险"], ["comfortable", "more comfortable", "most comfortable", "舒服"], ["convenient", "more convenient", "most convenient", "方便"], ["necessary", "more necessary", "most necessary", "必要"], ["successful", "more successful", "most successful", "成功的"], ["helpful", "more helpful", "most helpful", "有帮助"], ["exciting", "more exciting", "most exciting", "令人兴奋"], ["famous", "more famous", "most famous", "著名"], ["serious", "more serious", "most serious", "严肃"], ["modern", "more modern", "most modern", "现代"], ["confident", "more confident", "most confident", "自信"], ["patient", "more patient", "most patient", "有耐心"], ["honest", "more honest", "most honest", "诚实"], ["active", "more active", "most active", "积极"], ["creative", "more creative", "most creative", "有创造力"], ["effective", "more effective", "most effective", "有效"], ["efficient", "more efficient", "most efficient", "高效"], ["enjoyable", "more enjoyable", "most enjoyable", "愉快"], ["painful", "more painful", "most painful", "痛苦"], ["valuable", "more valuable", "most valuable", "有价值"], ["powerful", "more powerful", "most powerful", "强大"], ["peaceful", "more peaceful", "most peaceful", "宁静"], ["crowded", "more crowded", "most crowded", "拥挤"], ["boring", "more boring", "most boring", "无聊"], ["surprising", "more surprising", "most surprising", "令人吃惊"], ["attractive", "more attractive", "most attractive", "吸引人"], ["reliable", "more reliable", "most reliable", "可靠"], ["responsible", "more responsible", "most responsible", "负责"], ["practical", "more practical", "most practical", "实用"], ["traditional", "more traditional", "most traditional", "传统"], ["independent", "more independent", "most independent", "独立"], ["unusual", "more unusual", "most unusual", "不寻常"], ["delicious", "more delicious", "most delicious", "美味"], ["intelligent", "more intelligent", "most intelligent", "聪明"], ["possible", "more possible", "most possible", "可能"], ["common", "more common", "most common", "常见"], ["pleasant", "more pleasant", "most pleasant", "宜人"], ["handsome", "more handsome", "most handsome", "英俊"], ["likely", "more likely", "most likely", "可能的"], ["easily", "more easily", "most easily", "容易地"], ["quickly", "more quickly", "most quickly", "迅速地"], ["slowly", "more slowly", "most slowly", "缓慢地"], ["clearly", "more clearly", "most clearly", "清楚地"], ["carefully", "more carefully", "most carefully", "仔细地"], ["often", "more often", "most often", "经常"], ["quietly", "more quietly", "most quietly", "安静地"], ["successfully", "more successfully", "most successfully", "成功地"], ["frequently", "more frequently", "most frequently", "频繁地"], ["narrow", "narrower", "narrowest", "狭窄"], ["clever", "cleverer", "cleverest", "聪明"], ["shallow", "shallower", "shallowest", "浅"], ["mild", "milder", "mildest", "温和"], ["calm", "calmer", "calmest", "平静"], ["proud", "prouder", "proudest", "自豪"], ["neat", "neater", "neatest", "整洁"], ["rough", "rougher", "roughest", "粗糙"], ["smooth", "smoother", "smoothest", "平滑"], ["fair", "fairer", "fairest", "公平"], ["beautifully", "more beautifully", "most beautifully", "优美地"], ["politely", "more politely", "most politely", "礼貌地"], ["safely", "more safely", "most safely", "安全地"], ["naturally", "more naturally", "most naturally", "自然地"], ["fluently", "more fluently", "most fluently", "流利地"], ["accurately", "more accurately", "most accurately", "准确地"]],posMore34={"was": "动词", "had": "动词", "has": "动词", "been": "动词", "were": "动词", "became": "动词", "did": "动词", "went": "动词", "got": "动词", "helps": "动词", "kept": "动词", "took": "动词", "began": "动词", "ate": "动词", "gets": "动词", "brought": "动词", "showed": "动词", "countries": "名词复数", "pets": "名词复数", "approaches": "名词或动词", "lives": "名词或动词"}
+const sound34=(w,label='')=>'<button type="button" class="sp34" aria-label="朗读 '+esc(w)+'" data-say34="'+esc(w)+'">'+I('volume-2')+esc(label)+'</button>'
+function pos34(k){
+ const def=W(k)?.[2]||''
+ const parts={n:'名词',v:'动词',vi:'不及物动词',vt:'及物动词',adj:'形容词',a:'形容词',ad:'副词',adv:'副词',pron:'代词',prep:'介词',conj:'连词',num:'数词',art:'冠词',aux:'助动词',det:'限定词',int:'感叹词',interj:'感叹词',pl:'复数名词'}
+ const matches=[...new Set((def.match(/\b(?:n|v|vi|vt|adj|a|ad|adv|pron|prep|conj|num|art|aux|det|int|interj|pl)\./gi)||[]).map(x=>parts[x.slice(0,-1).toLowerCase()]))]
+ return matches.join(' / ')||def.match(/名词|形容词|副词|动词|介词|代词|连词|冠词/)?.[0]||posMore34[k]||'词性待核'
+}
+function open34(kind,n,way='cn',scope34=null){
+ stopReading();stop100();halt();const from=page;page=18
+ const isDegree=kind==='degree',phrase=kind==='phrases',word=!isDegree&&!phrase
+ let group=0,at=0,rows=[],phase='',miss=false,opts=[],deck=[],targets=[],right=0,wrong=[],lock=false
+ const progress=s.study34??={},title={degree:'比较级与最高级',phrases:'固定搭配',freq:'13000 高频词典',choose:'今日词汇',known:'已学复习'}[kind]
+ const learned=learn33(),demo=!scope34&&kind==='known'&&!learned.length
+ const keyList=kind==='freq'?bank100:kind==='known'&&!demo?learned:list100(n)
+ const mapWord=k=>[W(k)[0],W(k)[2],pos34(k),k]
+ rows=word?keyList.filter(k=>W(k)?.[2]).map(mapWord):phrase?chunks100.map(([en,zh])=>[en,zh,'固定搭配',en]):degrees34.map(([w,c,m,zh],i)=>[w,zh,(/ly$/.test(w)&&!['friendly','early','likely','silly','lovely','ugly'].includes(w)||['often','well','badly'].includes(w))?'副词':(['early','fast','hard','late','near','far','high','long','low'].includes(w)?'形容词或副词':'')||false?'形容词或副词':/^(few|many|much|little)$/.test(w)?'限定词':'形容词','d'+i,c,m])
+ if(scope34)rows=scope34.map(q=>[q.row[0],q.row[1],q.row[2]?'动词':pos34(q.row[0]),q.row[0],q.dir])
+ let step=kind==='known'?20:10,groups=Math.ceil(rows.length/step)
+ const button=(x,l,c='')=>'<button type="button" class="'+c+'" data-d34="'+x+'">'+l+'</button>'
+ const uid=r=>kind+'|'+r[3]
+ const layout34=body=>{
+  layout('<section class="trainer34"><div class="row">'+button('back','‹ 返回')+'<b>'+title+'</b>'+button('menu','选组')+'</div>'+body+'</section>')
+  window.scrollTo(0,0)
+  document.querySelector('.trainer34').onclick=e=>{let b=e.target.closest('[data-d34]');if(b)action(b.dataset.d34,b)}
+ }
+ function menu(){
+  if(scope34)return goto(from)
+  stopReading()
+  let last=progress['last'+kind]
+  layout34('<div class="face34"><small>共 '+rows.length+' 项　/　每组 '+step+' 项</small><h2>'+title+'</h2>'+(demo?'<p>暂无已学记录，先用今天的单词练手。</p>':'')+(isDegree?'<p>看原级，默写比较级和最高级。两个都写对再继续。</p>':('<div class="modes34">'+[['en','英选中'],['cn','中选英'],['copy','先抄再默'],['write','直接默写']].map(([k,x])=>button(k,x,k===way?'primary':'')).join('')+'</div><p>选错留在原题，选对再用英文默写。</p>'))+
+  '<div class="flex">'+button('start','开始学习','primary')+(last?.at>=0&&last.group<groups?button('continue','继续上次'):'')+button('bad','只练错题')+button('random','随机一组')+'</div></div>'+
+  '<details class="box"><summary>按组选择 · '+groups+' 组</summary><div class="groups34">'+Array.from({length:groups},(_,i)=>button('g'+i,'第 '+(i+1)+' 组')).join('')+'</div></details><div class="box"><input type="search" id="filter34" placeholder="搜英文或中文，点任意一项直接练"><div id="list34"></div></div>')
+  let f=$('#filter34');const fill=()=>{let q=f.value.toLowerCase().trim();$('#list34').innerHTML=rows.map((r,i)=>[r,i]).filter(([r])=>(r[0]+' '+r[1]).toLowerCase().includes(q)).slice(0,40).map(([r,i])=>'<div class="row item">'+button('one'+i,esc(r[0])+'<small>'+esc(r[2]+' · '+r[1])+'</small>','listItem34')+sound34(r[0])+'</div>').join('')||'没有匹配项'}
+  f.oninput=fill;fill()
+ }
+ function begin(g,a=0,custom=null){
+ group=g;deck=custom||rows.slice(g*step,(g+1)*step);at=a<deck.length?a:0;right=0;wrong=[]
+ if(!deck.length)return toast('暂时没有需要重练的内容')
+ next()
+ }
+ function next(){
+ if(at>=deck.length){
+ stopReading()
+ if(group>=0){delete progress['last'+kind];save()}
+ layout34('<div class="face34"><small>本组完成</small><h2>一次答对 '+right+' 项</h2><p>需要巩固 '+wrong.length+' 项</p><div class="flex">'+(wrong.length?button('redo','重练错题','primary'):'')+button('repeat','再练一次')+(group>=0&&group+1<groups?button('g'+(group+1),'下一组','primary'):'')+'</div></div>');return
+ }
+ if(group>=0){progress['last'+kind]={group,at,way,atTime:Date.now(),id:deck[at][3]};save()}
+ miss=false;phase=scope34?(deck[at][4]==='cn'?'en':'write'):isDegree?'degree':way;render()
+ }
+ function record(bad){
+ const r=deck[at];progress[uid(r)]={bad,atTime:Date.now()}
+ if(scope34){const q=scope34.find(q=>q.row[0]===r[0]&&q.dir===r[4]);s.translations[q.id]={ok:!bad,time:Date.now()}}
+ if(word&&W(r[3])){let k=r[3];((s.choice33??={})[k]??={})[way]={bad,at:Date.now()};if(bad&&!miss)missedWord(k)}
+ if(bad)miss=true
+ save()
+ }
+ function render(){
+ const r=deck[at],select=phase==='cn'||phase==='en',en=phase==='en',copy=phase==='copy',hide=phase==='write'||phase==='cn'
+ const text=hide?r[1]:r[0],prompt=select?(en?'看英文选中文':'看中文选英文'):isDegree?'写出两种形式':copy?'照着输入英文':'看中文默写英文'
+ let top='<div class="row"><small>'+(group>=0?'第 '+(group+1)+' 组 · ':'')+(at+1)+' / '+deck.length+'</small><b>'+prompt+'</b></div>'+bar(at/deck.length)
+ let center='<div class="face34"><small>'+esc(r[2])+'</small><h2 lang="'+(hide?'zh':'en')+'">'+esc(text)+'</h2>'+(!hide&&word&&W(r[3])?.[1]?'<p>/'+esc(W(r[3])[1])+'/</p>':'')+sound34(r[0],' 听读')+(copy||isDegree?'<p>'+esc(r[1])+'</p>':'')+'</div>'
+ lock=false;let bottom=''
+ if(select){
+ const idx=en?1:0;opts=[r];const seen=new Set([r[idx]])
+ for(const alt of shuffled(rows.concat(word?bank100.slice(0,100).filter(k=>W(k)).map(mapWord):[]))){
+ if(alt[1-idx]===r[1-idx]||seen.has(alt[idx])||alt[0].toLowerCase()===r[0].toLowerCase())continue
+ opts.push(alt);seen.add(alt[idx]);if(opts.length===4)break
+ }
+ opts=shuffled(opts)
+ bottom='<div class="options34">'+opts.map((x,i)=>'<div>'+button('pick'+i,'<b>'+'ABCD'[i]+'</b><span>'+esc(x[idx])+'</span>','option34')+(!en?sound34(x[0]):'')+'</div>').join('')+'</div>'
+ }else{
+ targets=isDegree?r.slice(4):[r[0]]
+ bottom='<form id="spell34">'+targets.map((x,i)=>'<label>'+(isDegree?['比较级','最高级'][i]:'英文')+'<input inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" lang="en" required placeholder="'+(isDegree?'输入正确形式':'用手机或电脑键盘输入')+'"></label>').join('')+'<div class="row">'+button('hint','提示')+'<button class="primary" type="submit">核对答案</button></div></form>'
+ }
+ layout34(top+center+'<p id="fb34" aria-live="polite">'+(miss?'继续试试，写对就能过关。':'')+'</p>'+bottom)
+ if(!select){const form=$('#spell34');form.onsubmit=e=>{e.preventDefault();check()};form.querySelector('input').focus()}
+ if(s.voice&&(en||copy||isDegree))say(r[0])
+ }
+ function check(){
+ if(lock)return
+ const clean=x=>x.toLowerCase().trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ')
+ let fields=[...$('#spell34').querySelectorAll('input')],r=deck[at]
+ let failed=fields.findIndex((el,i)=>{
+ const x=clean(el.value),v=clean(targets[i]),ok=x===v||isDegree&&((r[0]==='far'&&['farther|further','farthest|furthest'][i].split('|').includes(x))||(['quiet','narrow','clever','friendly','simple','polite','gentle','common','handsome','likely','pleasant','shallow','cruel'].includes(r[0])&&x===(i?'most ':'more ')+r[0]))
+ el.setAttribute('aria-invalid',!ok);return !ok
+ })
+ if(failed>=0){record(true);const el=fields[failed],k=targets[failed],idx=[...k].findIndex((x,i)=>x.toLowerCase()!==clean(el.value)[i]);$('#fb34').textContent=idx<0?'末尾多写了字母，再试试。':'第 '+(idx+1)+' 个字符应为「'+k[idx]+'」，改好再核对。';el.focus();return}
+ if(phase==='copy'){phase='write';render();return}
+ lock=true;record(miss);if(miss)wrong.push(r);else right++
+ if(word&&W(r[3])){let k=r[3];if(!day().ids.includes(k))day().ids.push(k);scheduleWord(k,miss);save()}
+ $('#spell34').innerHTML='<div class="box"><h3>✓ '+esc(r[0])+'</h3><p>'+esc(r[2]+' · '+r[1])+'</p>'+(isDegree?targets.map(x=>esc(x)+' '+sound34(x)).join('　'):'')+button('next',at+1===deck.length?'看小结':'下一题','primary')+'</div>'
+ $('#fb34').textContent=miss?'这次写对了，已加入巩固。':'完全正确！';if(s.voice)say(r[0])
+ $('#spell34 [data-d34=next]').focus()
+ }
+ function action(x,b){
+ if(x==='back'){stopReading();goto(from);return}
+ if(x==='menu')return menu()
+ if(['cn','en','copy','write'].includes(x)){way=x;return menu()}
+ if(x==='start')return begin(0)
+ if(x==='continue'){let a=progress['last'+kind];way=a.way;let i=rows.findIndex(r=>r[3]===a.id);return i>=0?begin(Math.floor(i/step),i%step):begin(a.group,a.at)}
+ if(x[0]==='g')return begin(+x.slice(1))
+ if(x.startsWith('one'))return begin(-1,0,[rows[+x.slice(3)]])
+ if(x==='bad')return begin(-1,0,rows.filter(r=>progress[uid(r)]?.bad||word&&s.wrong[r[3]]))
+ if(x==='random')return begin(-1,0,shuffled(rows).sort((a,b)=>Number(!!progress[uid(b)]?.bad)-Number(!!progress[uid(a)]?.bad)).slice(0,step))
+ if(x==='repeat')return begin(group,0,deck)
+ if(x==='redo')return begin(-1,0,wrong)
+ if(x==='hint'){record(true);$('#fb34').textContent=targets.join('  /  ');return}
+ if(x==='next'&&lock){at++;return next()}
+ if(x.startsWith('pick')&&!lock){
+ let opt=opts[+x.slice(4)]
+ if(opt!==deck[at]){record(true);b.classList.add('bad34');b.disabled=true;$('#fb34').textContent='再选一次。'+opt[0]+' · '+opt[1];return}
+ phase='write';render();$('#fb34').textContent='选对了！再默写一遍。'
+ }
+ }
+ if(scope34)begin(-1,0,rows);else menu()
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-say34],[data-way],[data-hundred],[data-train34]')
+ if(!el)return
+ const {say34,way,hundred,n,train34}=el.dataset
+ if(say34){e.preventDefault();e.stopImmediatePropagation();say(say34);return}
+ if(!way&&!train34&&!['freq','choose','phrases'].includes(hundred))return
+ e.preventDefault();e.stopImmediatePropagation()
+ document.getElementById('grove').hidden=true
+ open34(train34||(way?'known':hundred),+n||lessonDay(),way||(['freq','phrases'].includes(hundred)?'copy':'cn'))
+},true)
+
+
 function block100(n){
  const p=planFor(n),a=list100(n),due=pending100(n),done=k=>!!p.done['0'+k],b=(id,t)=>'<button type="button" data-hundred="'+id+'" data-n="'+n+'">'+t+'</button>'
  const total=a.filter(done).length
@@ -147,7 +276,8 @@ function lab100(mode,n){
    if(locked)return
    locked=true
    const ok=opts[k]===pair[ans]
-   if(ok)hits++;else if(mode==='choose'){missedWord(pair[0]);save()}
+   if(ok)hits++
+   if(mode==='choose'){const k=pair[0].toLowerCase();if(W(k)){if(!ok)missedWord(k);((s.choice33??={})[k]??={})[reverse?'cn':'en']={bad:!ok,at:Date.now()};save()}}
    b.classList.add(ok?'main100':'bad100')
    panel.querySelectorAll('.option100')[opts.indexOf(pair[ans])].classList.add('main100')
    msg((ok?'答对了 · ':'再记一次 · ')+pair[0]+'　'+pair[1])
@@ -311,7 +441,7 @@ const base8=[
 let state8=(()=>{try{return JSON.parse(localStorage.getItem('wordisle-eight-1'))||{}}catch{return {}}})()
 state8.small??=true;state8.rows??={};state8.cursor??={};state8.draft??={}
 let run8=null
-function keep8(){try{localStorage.setItem('wordisle-eight-1',JSON.stringify(state8))}catch{toast('本次记录只能暂存在当前页面')}}
+function keep8(){try{localStorage.setItem('wordisle-eight-1',JSON.stringify(state8));window.wiChanged?.()}catch{toast('本次记录只能暂存在当前页面')}}
 function b8(op,label,cl=''){return '<button class="u8 '+cl+'" data-u8="'+op+'">'+label+'</button>'}
 function go8(i,label){return btn('p:'+i,label||pages[i],ni[i],'u8')}
 function simple8(old){
@@ -320,7 +450,8 @@ function simple8(old){
 }
 function groups8(i){
  if(i===7)return base8.map((rows,j)=>({name:['词根与词缀','基础语法','句子默写','补文知识点'][j],rows:rows.map(([q,a,why],k)=>({q,a,why,id:'base'+j+'-'+k,hint:why}))}))
- return sets26.map((set,b)=>set.sections[i]?{name:b===2?'2024 年 10 月 · 真题节选':'模拟 '+('AB'[b]),rows:items26(b,i).map(q=>({...q,passage:items26(b,i)[0].passage,id:q.id26}))}:null).filter(Boolean)
+ return sets26.map((set,b)=>{if(!set.sections[i])return null;const rows=items26(b,i);return {name:b===2?'2024 年 10 月 · 真题节选':'原创模拟 '+('AB'[b]),rows:rows.map(q=>({...q,passage:rows[0].passage,id:q.id26}))}}).filter(Boolean).concat(plus33(i))
+
 }
 function page8(){
  if(run8)return question8()
@@ -337,20 +468,20 @@ function page8(){
 function question8(){
  const r=run8,q=r.rows[r.at],writing=r.i===6
  let html='<section class="is8"><div class="top8">'+b8('back','‹ 八大板块')+'<b>'+names8[r.i]+'　'+(r.at+1)+' / '+r.rows.length+'</b></div><div class="body8 item8"><small>'+r.name+'</small>'
- if(q.passage)html+='<div class="pass8">'+esc(q.passage)+'</div>'
- html+='<h3>'+esc(q.q)+'</h3>'
- if(q.choices?.length)html+='<div class="opts8">'+q.choices.map((c,j)=>b8('pick:'+j,examLetters[j]+'　'+esc(c),r.val===examLetters[j]?'current8':'')).join('')+'</div>'
+ if(q.passage)html+='<div class="pass8">'+tokens15(q.passage)+'</div>'
+ html+='<h3>'+tokens15(q.q)+'</h3>'
+ if(q.choices?.length)html+='<div class="opts8">'+q.choices.map((c,j)=>'<div class="ans33 '+(r.val===examLetters[j]?'sel33':'')+'">'+b8('pick:'+j,examLetters[j],r.val===examLetters[j]?'current8':'')+'<div>'+tokens15(c)+'</div></div>').join('')+'</div>'
  else html+='<textarea id="input8" rows="'+(writing?7:2)+'" placeholder="'+(writing?'先写一句，逐步补齐要点':'输入英文答案')+'" '+(r.checked?'readonly':'')+'>'+esc(r.val||'')+'</textarea>'
  if(!r.checked)html+='<div class="actions8">'+b8('check',writing?'查看参考范文':'核对答案','solid8')+(q.hint?b8('hint','提示'):'')+'</div><p id="hint8"></p>'
  else{
  let answer=esc(q.a||'')+(q.choices?.length?'　'+esc(q.choices[examLetters.indexOf(q.a)]||''):'')
- html+='<div class="explain8"><b>'+(writing?'参考范文 · 对照要点和时态':r.right?'✓ 回答正确':'再看一看　'+answer)+'</b><p>'+esc(q.why||q.hint||'')+'</p></div><div class="actions8">'+(writing?b8('self:1','要点写全了','solid8')+b8('self:0','需要再练'):b8('next',r.at+1===r.rows.length?'查看小结':'下一题','solid8')+(!r.right?b8('again','再答一次'):''))+'</div>'
+ html+='<div class="explain8"><b>'+(writing?'参考范文 · 对照要点和时态':r.right?'✓ 回答正确':'再看一看　'+answer)+'</b><p>'+tokens15(q.why||q.hint||'')+'</p></div><div class="actions8">'+(writing?b8('self:1','要点写全了','solid8')+b8('self:0','需要再练'):b8('next',r.at+1===r.rows.length?'查看小结':'下一题','solid8')+(!r.right?b8('again','再答一次'):''))+'</div>'
  }
  layout(html+'</div></section>')
 }
 function record8(ok){
  let r=run8,q=r.rows[r.at],prev=state8.rows[q.id]
- state8.rows[q.id]={bad:!ok,tries:(prev?.tries||0)+1}
+ state8.rows[q.id]={atTime:Date.now(),bad:!ok,tries:(prev?.tries||0)+1}
  if(ok)r.passed.add(q.id)
  keep8()
 }
@@ -368,7 +499,7 @@ document.addEventListener('click',e=>{
  }
  if(!r)return
  let q=r.rows[r.at]
- if(op==='pick'&&!r.checked){r.val=examLetters[i];state8.draft[q.id]=r.val;keep8();target.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('current8',b===target));return}
+ if(op==='pick'&&!r.checked){r.val=examLetters[i];state8.draft[q.id]=r.val;keep8();target.closest('.opts8').querySelectorAll('[data-u8]').forEach(b=>{b.classList.toggle('current8',b===target);b.parentElement.classList.toggle('sel33',b===target)});return}
  if(op==='hint'){document.querySelector('#hint8').textContent=q.hint;return}
  if(op==='check'){
   if(!r.val?.trim())return toast('先写下或选择你的答案')
@@ -400,13 +531,15 @@ function side8(){
 
 function nav(){setPaper();document.body.classList.toggle('night',s.night);$('aside').innerHTML='<div class="brand"><svg width="40" height="42" viewBox="0 0 40 42"><rect width="40" height="40" rx="13" fill="var(--t-green)"/><circle cx="27" cy="11" r="4" fill="#ffda81"/><path d="M7 24l9-14 9 14-9-3Z" fill="white"/><path d="M7 28q6-4 13 0t13-1" stroke="#c9f5db" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div>词屿<small>WORD ISLE</small></div></div>'+side8()+'<div class="asideFoot">'+I('cloud-check')+(persist?'进度保存在本机':'请手动备份')+'</div>'}
 function layout(content){
- if(page===13)content=hero32()+block100(lessonDay())+'<details class="more8"><summary>课程与进度 · 更多练习</summary>'+content+'</details>';else if(page===24)content='<div class="short32"><button data-g="test">比较级训练</button><button data-g="degrees">比较级表</button></div>'+block100(lessonDay())+content
+ if(page===18&&!content.includes('trainer34'))content=quick33()+content;
+ if(page===13)content='<div class="row sync90"><strong>词屿 3.4</strong><button class="chip" data-wi="open">登录与进度备份</button></div>'+hero32()+'<div class="short32"><button data-g="maps">知识点 · 思维导图</button><button data-a="p:18">复习中心</button></div>'+block100(lessonDay())+'<details class="more8"><summary>课程与进度 · 更多练习</summary>'+content+'</details>';else if(page===24&&!run8)content='<section class="box"><div class="row"><b>历年资料与模拟</b><button data-a="p:20">限时测评</button></div><div class="grid100"><button data-a="p:23">13000 · 专升本</button><button data-a="p:21">00015 · 英语（二）</button></div><p>点英文查中文，点字母选答案。真题改编与原创模拟分开标记。</p></section>'+content
+
 
  nav();$('main').innerHTML='<header><div class="flex">'+btn('menu','','menu','','菜单')+'<h1>'+(page===13?'词屿英语':page?pages[page]:'单词练习')+'</h1></div><div class="tools">'+btn('p:6','今日 · '+day().ids.length+' 词','target','pill','学习计划')+btn('night','',s.night?'sun':'moon','','切换明暗')+btn('p:12','','settings','','设置')+btn('p:10',esc([...s.name][0]),'','avatar','个人资料')+'</div></header>'+content+dock()
 }
 function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[j],a[i]]=[a[i],a[j]]}return a}
 let wordUnit
-function load(name=s.book,ch=null,sub=null,restore=true,size=null){
+function load(name=s.book,ch=null,sub=null,restore=true,size=null,silent33=false){
  wordUnit=sub?lessonDay():recent()
  halt();let b=sub||books()[name];if(!b?.length){if(ch!==null||sub){toast('暂时没有可以练习的词');return}name=AUTO;b=books()[name]}
  pool=sub;let saved=sub?(s.queues[name]||{}):s.positions[name]||{};
@@ -425,7 +558,7 @@ function load(name=s.book,ch=null,sub=null,restore=true,size=null){
   }
   pos=Math.min(saved.pos||0,order.length-1)
  }
- page=0;record();home();if(navigator.userActivation?.isActive&&!document.querySelector('dialog[open]'))focusKey28($('#key'))
+ page=0;if(silent33)return;record();home();if(navigator.userActivation?.isActive&&!document.querySelector('dialog[open]'))focusKey28($('#key'))
 }
 function record(){let state={memory,ch:chapter,pos,order,recall,failed,finished,hits,good,seconds,typed,firstGroup,size:groupSize,wordUnit}
  if(!queueName)s.positions[s.book]=state
@@ -448,11 +581,26 @@ function stage(){
  $('#stage').innerHTML='<div class="phase" aria-live="polite">'+(memory.retry?'隔词回测 · 不看英文，自己想':recall?'✓ 拼写完成　·　② 默写':s.hide?'① 听写　→　② 默写':'① 看词拼写　→　② 默写')+'</div><div id="word" class="word" data-a="start" lang="en" style="font-size:min(74px,'+Math.min(12,110/w.length)+'vw)"></div><div class="phon">'+(s.ipa&&ph&&!recall?'/'+esc(ph)+'/':'')+' '+btn('speak:'+k,'','volume-2','speak',memory.retry?'提示发音':'播放单词')+'</div>'+memoryCard(k,d)+'<div class="start" id="go"></div>'
  $('#key').hidden=false;$('#key').style.removeProperty('display');$('#key').value=typedValue;paint();$('#key').onfocus=()=>{if(!active)start()}
 }
-let paintFrame=0
+let paintFrame=0,preview33=false
+function letters33(w,v){
+ const box=$('#word'),hide=recall||s.hide
+ if(!box)return
+ if(box.dataset.key33!==w){box.dataset.key33=w;box.replaceChildren(...Array.from(w,()=>document.createElement('span')))}
+ for(let i=0;i<w.length;i++){
+ const n=box.children[i],c=w[i],wrong=i<v.length&&v[i]!==c.toLowerCase()
+ const cl=i<v.length?(wrong?'wrong':'done'):active&&i===v.length?'cursor':''
+ const t=wrong?v[i]:hide&&i>=v.length?'_':c
+ if(n.className!==cl)n.className=cl;if(n.textContent!==t)n.textContent=t
+ }
+}
+
 function schedulePaint(){if(!paintFrame)paintFrame=requestAnimationFrame(()=>{paintFrame=0;if(!page&&$('#word')&&!finished)paint()})}
 function paint(){
  let w=W(current())[0],v=typedValue.toLowerCase(),bad=!w.toLowerCase().startsWith(v)
- $('#word').innerHTML=[...w].map((c,i)=>'<span class="'+(i<v.length?(v[i]===c.toLowerCase()?'done':'wrong'):active&&i===v.length?'cursor':'')+'">'+(i<v.length&&c.toLowerCase()!=v[i]?esc(v[i]):(recall||s.hide)&&i>=v.length?'_':c)+'</span>').join('')
+ letters33(w,v)
+ const go33=$('#go'),state33=[active,recall,bad? v:'',!!typedValue&&!active].join(':')
+ if(go33.dataset.state33===state33)return
+ go33.dataset.state33=state33
  $('#go').innerHTML=active?'<div class="'+(bad?'tip':'muted')+'">'+(bad?'第 '+(1+[...v].findIndex((c,i)=>c!==w[i]?.toLowerCase()))+' 个字母写错了，提示 '+w.slice([...v].findIndex((c,i)=>c!==w[i]?.toLowerCase()),[...v].findIndex((c,i)=>c!==w[i]?.toLowerCase())+2)+' · 退格修改':recall?'凭记忆再写一遍，答对进入下一词':'拼对后会隐藏单词，再默写一遍')+'</div>'+btn('pause','暂停','pause','tag'):btn('start',recall||typedValue||hits?'继续练习':'开始练习','play','primary')+'<div class="tag">也可直接敲键盘开始</div>'
 }
 function stats(){
@@ -464,7 +612,7 @@ function start(){
  let was=active;active=true;focusKey28($('#key'));paint();if(!was&&s.voice&&!memory.retry)say(W(current())[0])
 }
 function halt(){active=false;if(!page&&$('#word'))paint();save()}
-function error(){if(!failed){failed=true;let weak=$('[data-a="mem:weak"]');if(weak){weak.classList.add('on');weak.lastChild.textContent='已排入复习'}missedWord(current());recordPlan(wordUnit,'0'+current(),false,true);nav();record()}}
+function error(){if(!failed){failed=true;let weak=$('[data-a="mem:weak"]');if(weak){weak.classList.add('on');weak.lastChild.textContent='已排入复习'}missedWord(current());recordPlan(wordUnit,'0'+current(),false,true);record()}}
 function complete(){
  if(memory.retry)return finishMemory()
  if(!recall){
@@ -484,7 +632,7 @@ function complete(){
   $('#chainStep').textContent=groupLabel()
   if($('#chap'))$('#chap').value=chapter
  }else memory.end=true
- nextMemory();record();nav();$('.island').outerHTML=banner();$('header .pill').innerHTML=I('target')+'今日 · '+d.ids.length+' 词'
+ nextMemory();record();if($('.island small')){const [done33,total33]=summary();$('.island small').textContent='已练 '+done33+' / '+total33+' 项'}$('header .pill').innerHTML=I('target')+'今日 · '+d.ids.length+' 词'
  stage();stats();if(active&&s.voice&&!memory.retry)say(W(current())[0])
 }
 
@@ -505,7 +653,7 @@ document.addEventListener('compositionend',e=>{
  if(e.target.id!=='key')return
  editing28=false
  const el=e.target
- setTimeout(()=>{if(!editing28&&!page&&!finished&&el.isConnected&&el.value!==typedValue)type(el.value)},0)
+ Promise.resolve().then(()=>{if(!editing28&&!page&&!finished&&el.isConnected&&(preview33||el.value!==typedValue)){preview33=false;type(el.value)}})
 })
 document.addEventListener('focusin',e=>{if(e.target.id==='key'){editing28=false;requestAnimationFrame(keepKey28)}})
 document.addEventListener('click',e=>{
@@ -521,7 +669,7 @@ function type(v){
  if(next!==typedValue&&next.length>=typedValue.length){typed+=next.length-typedValue.length;let bad=!w.startsWith(next.toLowerCase());if(bad)error();clickSound(bad)}
  typedValue=next;const field28=$('#key')
  if(field28.value!==next){const end=field28.selectionStart;field28.value=next;if(end!=null)field28.setSelectionRange(Math.min(end,next.length),Math.min(end,next.length))}
- if(next.toLowerCase()===w)complete();else schedulePaint()
+ if(next.toLowerCase()===w)complete();else paint()
 }
 setInterval(()=>{if(active&&page===0&&!document.hidden){seconds++;day().seconds++;stats();if(seconds%5===0)save()}},1000)
 const stories=[
@@ -586,7 +734,7 @@ function goto(p){
  if(page===6)return planPage()
  if(page==7||page==8)x=course()
  if(page==9)x='<div class="cover"><h2>雅思词汇 · '+a['雅思 IELTS'].length+' 词</h2><p>先听发音，再拼写。熟悉后打开听写模式。</p><br>'+btn('load:雅思 IELTS','练习雅思词汇','play','primary')+' '+btn('browse:雅思 IELTS','查看词表','','chip')+'</div><div class="box"><h2>话题词汇</h2>'+['education language practice improve knowledge skill course research university academic','environment climate energy pollution waste protect resource natural global recycle','technology computer information science design develop digital industry machine communication'].map((v,i)=>'<div class="row item">'+['教育与学习','自然与环境','科技与社会'][i]+btn('topic:'+v,'专题拼写','arrow-right','chip')+'</div>').join('')+'</div>'
- if(page==10)x='<div class="box">'+setting('我的昵称','无需注册，仅保存在当前浏览器','<input id="nickname" maxlength="20" value="'+esc(s.name)+'">')+setting('进度备份','换设备、移动网页或清理浏览器数据前，请先导出。',btn('backup','导出备份','download','chip')+btn('restore','恢复备份','upload','chip'))+'<p class="muted">备份包括设置、词典进度、自定义单词、错词、收藏和练习统计。请保留在个人设备上。</p></div>'
+ if(page==10)x='<div class="box"><button class="primary" data-wi="open">登录与进度备份</button></div><div class="box">'+setting('我的昵称','无需注册，仅保存在当前浏览器','<input id="nickname" maxlength="20" value="'+esc(s.name)+'">')+setting('进度备份','换设备、移动网页或清理浏览器数据前，请先导出。',btn('backup','导出备份','download','chip')+btn('restore','恢复备份','upload','chip'))+'<p class="muted">备份包括设置、词典进度、自定义单词、错词、收藏和练习统计。请保留在个人设备上。</p></div>'
  if(page==11)x=banner()+progressTable()+chart()
  if(page==12)x='<div class="box row"><div><b>每日莫兰迪</b><br><small>北京时间零点自动换色</small></div>'+tintButton()+'</div><div class="box row"><b>句子翻译</b>'+zhSwitch()+'</div><div class="box"><h2>日常英语朗读</h2><p>优先使用自然语音。在线音色需要联网，断网时可选本机音色。</p><select id="speaker" aria-label="英语音色" style="max-width:100%">'+voiceOptions()+'</select><div class="flex">'+btn('sample','试听对话','volume-2','on')+btn('stop','停止')+'</div></div><div class="box">'+[['accent','发音口音','按设备可用的英文语音播放，词库音标不随口音切换。',['美音','英音']],['rate','朗读速度','初学时可以慢一点。',[.6,.75,.85,1,1.2]],['voice','自动朗读','开始和切换单词时朗读'],['ipa','显示音标','仅有音标的词条显示'],['cn','显示释义','同时控制例句中文'],['hide','第一遍也隐藏拼写','第二遍始终需要默写，完成后自动换词。'],['example','展示例句','仅有例句的词条显示'],['shuffle','打乱顺序','在当前分组内随机排序'],['sound','按键音效','输错时使用不同提示音'],['night','深色模式','适合晚间学习']].map(([k,n,d,opts])=>setting(n,d,opts?'<select aria-label="'+n+'" data-setting="'+k+'">'+opts.map(v=>opt(v,v,s[k])).join('')+'</select>':btn(k,s[k]?'已开启':'已关闭',s[k]?'check':'',s[k]?'on':'chip'))).join('')+setting('数据与授权','词库及图标开源许可',btn('credits','查看说明','','chip'))+'</div>'
  layout(x)
@@ -652,7 +800,7 @@ function run(a,el){
  if(cmd=='topic')return load('雅思话题',0,k.split(' ').filter(v=>W(v)))
  if(cmd=='review')return load('错词复习',0,byPriority(Object.keys(s.wrong)).slice(0,100),false,20)
  if(cmd=='daily'){let need=s.goal-day().ids.length;if(need<=0)return toast('今天的目标已完成！');let available=books()[s.book].filter(w=>!day().ids.includes(w));if(!available.length){toast('这本词典今天已练完，请换一本');return goto(1)}return load('今日练习',0,available.slice(0,need))}
- if(cmd=='credits')return popup('开源许可','<pre>'+esc(credits)+'</pre>')
+ if(cmd=='credits')return popup('开源许可 · 中文说明','<div style="line-height:1.85"><h3>用了哪些开源资料？</h3><p>ECDICT 提供英汉词典数据，Lucide 及其上游 Feather 提供图标。感谢 Linwei、Lucide 贡献者和 Cole Bemis。</p><h3>可以怎么使用？</h3><p>词典采用 MIT 许可。图标使用 ISC 及部分 MIT 许可。它们允许免费使用、复制、修改和分发，包括商业使用。分发时应按对应条款保留版权和许可声明。</p><p>原作者按现状提供资源，不保证没有错误，也不承担许可所述范围内的损失。以上说明仅适用于列出的开源部分，个人学习资料不随之开放。</p><details><summary>查看原始版权与许可条文</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(credits)+'</pre></details></div>')
  if(cmd=='import')return popup('导入自定义词表','<p class="muted">直接从 WPS 复制两列粘贴，或每行输入「英文,中文」。每次最多 3000 行，限英文单词。同名单词更新自定义释义。请勿粘贴个人信息。</p><textarea id="custom" rows="9" placeholder="apple,苹果&#10;notebook,笔记本"></textarea>'+btn('commit','保存并练习','check','primary'))
  if(cmd=='commit'){
   let r=$('#custom').value.trim().split(/\r?\n/),added={}
@@ -678,7 +826,10 @@ document.addEventListener('click',e=>{
  let el=e.target.closest('[data-a]');if(el)e.preventDefault()
  if(el)run(el.dataset.a,el);else if(e.target.id=='mask')run('menu');else if(e.target.closest('.hero')&&!finished)start()
 })
-document.addEventListener('input',e=>{let t=e.target;if(t.id=='key'&&!e.isComposing&&!editing28&&!page){type(t.value)}if(t.id=='filter'){filter=t.value.trim().toLowerCase();pageNo=0;listPage()}})
+document.addEventListener('input',e=>{let t=e.target;if(t.id==='key'&&!page&&!finished){
+ if(e.isComposing||editing28){preview33=true;letters33(W(current())[0],t.value.normalize('NFKC').toLowerCase())}
+ else if(preview33||t.value!==typedValue){preview33=false;type(t.value)}
+ }if(t.id=='filter'){filter=t.value.trim().toLowerCase();pageNo=0;listPage()}})
 document.addEventListener('change',e=>{
  let t=e.target,k=t.dataset.setting
  if(t.matches('.voice100')){s['speaker'+s.accent]=t.value;save();say('English');return}
@@ -905,7 +1056,7 @@ document.addEventListener('click',e=>{
 })
 function hero32(){
  let n=lessonDay(),stats=summaryPlan(n)
- return day32()+'<section class="gHero">'+art32()+'<div><small>WORD ISLE　/　DAY '+n+'</small><h2>'+esc(syllabus[n].title)+'</h2><p>'+(n<recent()?'往日复习':syllabus[n].preset?'预排课程':'最新日课')+' · '+stats.num+' / '+stats.total+' 项</p>'+dayBtn('open:'+n,n<recent()?'复习这一天':'进入每日任务','primary')+' '+tintButton()+'</div></section><div class="short32"><button data-g="test">比较级练习</button><button data-hundred="phrases" data-n="'+n+'">固定搭配 · 160</button><button data-g="maps">知识图谱</button>'+btn('night',s.night?'切回日间':'夜间阅读')+'</div>'
+ return day32()+'<section class="gHero">'+art32()+'<div><small>WORD ISLE　/　DAY '+n+'</small><h2>'+esc(syllabus[n].title)+'</h2><p>'+(n<recent()?'往日复习':syllabus[n].preset?'预排课程':'最新日课')+' · '+stats.num+' / '+stats.total+' 项</p>'+dayBtn('open:'+n,n<recent()?'复习这一天':'进入每日任务','primary')+' '+tintButton()+'</div></section><div class="short32"><button data-g="test">比较级练习</button><button data-hundred="phrases" data-n="'+n+'">搭配默写 · 160</button><button data-g="maps">知识树</button>'+btn('night',s.night?'切回日间':'夜间阅读')+'</div>'
 }
 function art32(){return window.gArt32||''}
 
@@ -1059,12 +1210,12 @@ document.addEventListener('submit',e=>{
 },true)
 
 ;(()=>{
-const key='wiPairV1', endpoint='https://wordisle-study.washi166.chatgpt.site/api/progress'
+const key='wiPairV1', endpoint=location.hostname==='wordisle-public.vercel.app'?'/api/progress':'https://wordisle-study.washi166.chatgpt.site/api/progress'
 let code='',busy=false,last='',timer,notice='',previous='',pending=false
 try{code=localStorage.getItem(key)||''}catch{}
 const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('')
 const clean=v=>JSON.parse(JSON.stringify(v))
-const pack=()=>{let {days,log,wrong,passed,plans}=s;return clean({days,log,wrong,passed,plans:plans||{}})}
+const pack=()=>{let {days,log,wrong,passed,plans}=s;return clean({days,log,wrong,passed,plans:plans||{},stars:s.stars,study34:s.study34||{},choice33:s.choice33||{},translations:s.translations||{},reader13000:s.reader13000||{},reader15:s.reader15||{},aux34:aux34()})}
 function merge(v){
  const a=pack()
  for(let [id,r] of Object.entries(v.log||{})){
@@ -1089,18 +1240,82 @@ function merge(v){
   for(let k in b.mistakes)if(!(k in p.mistakes)||(v.log[k]?.at||0)>(s.log[k]?.at||0))p.mistakes[k]=b.mistakes[k]
   p.closed=!!((b.closed||p.closed)&&!Object.values(p.mistakes).some(Boolean))
   if(!p.note)p.note=b.note
-  if(!p.review.length&&b.review.length)p.review=b.review
+  if(!p.review?.length&&b.review?.length)p.review=b.review
  }
  a.passed={...v.passed,...a.passed}
- return a
+ return merge34(a,v)
 }
 function status(t){notice=t;document.querySelectorAll('[data-wistatus]').forEach(n=>n.textContent=t)}
-window.cloudBadge=()=>'<div class="row sync90"><small data-wistatus>'+esc(notice|| (code?'已配对 · 等待同步':'进度保存在本机'))+'</small><button class="chip" data-wi="open">跨网同步</button></div>'
-function panel(){
- popup('跨网同步','<p style="line-height:1.8">手机和电脑可用不同网络。同步每日任务、学过的词、错词和复习记录。离线记录会在下次连接时合并。考试答题卡、收藏和作文草稿留在本机。</p><p data-wistatus>'+esc(notice)+'</p>'+(code?
- '<button class="primary" data-wi="now">立即同步</button> <button class="chip" data-wi="show">查看配对码</button><p id="wiSecret"></p><button class="chip" data-wi="leave">断开此设备</button>':
- '<p>首次使用请在有学习记录的设备上创建配对码。另一台设备只需输入同一码。进度加密后存入词屿课程站，配对码请自己保存，勿发给他人。</p><button class="primary" data-wi="new">创建配对码并同步</button><p>已有配对码？</p><input style="width:100%;font-size:16px" autocomplete="off" id="wiCode" placeholder="输入另一台设备的 32 位配对码"><button class="chip" data-wi="join">连接并合并记录</button>'))
+window.cloudBadge=()=>'<div class="row sync90"><small data-wistatus>'+esc(notice|| (code?'已配对 · 等待同步':'进度保存在本机'))+'</small><button class="chip" data-wi="open">登录与同步</button></div>'
+const safe34=(k,v)=>['__proto__','constructor','prototype'].includes(k)?undefined:v
+const read34=k=>{try{return JSON.parse(localStorage.getItem(k),safe34)||{}}catch{return {}}}
+function aux34(){
+ const g={}
+ for(let i=0;i<20;i++)if(localStorage.getItem('grove15-ok'+i)==='1')g[i]=1
+ return {spec:state8.rows||{},degree:g,kit:read34('wi.private.study.24').records||{}}
 }
+function extras34(next){
+ const x=next.aux34;if(!x)return
+ Object.assign(state8.rows,x.spec);localStorage.setItem('wordisle-eight-1',JSON.stringify(state8))
+ const kit=read34('wi.private.study.24')
+ if(Object.keys(x.kit||{}).length){kit.records=x.kit;kit.cursor??={};localStorage.setItem('wi.private.study.24',JSON.stringify(kit));window.applyKit34?.(x.kit)}
+ for(let i=0;i<20;i++)if(x.degree[i])localStorage.setItem('grove15-ok'+i,'1')
+ delete next.aux34
+}
+function merge34(a,v){
+ const take=(mine={},theirs={})=>{
+ const out={...mine}
+ for(const [id,r] of Object.entries(theirs||{})){
+ const l=out[id]
+ if(!l||Number(r?.atTime||r?.at||r?.time||r?.tries||0)>Number(l?.atTime||l?.at||l?.time||l?.tries||0))out[id]=r
+ }
+ return out
+ }
+ a.translations=take(a.translations,v.translations);a.study34=take(a.study34,v.study34)
+ for(const [k,r] of Object.entries(v.choice33||{}))a.choice33[k]=take(a.choice33[k],r)
+ a.stars=[...new Set([...a.stars,...(v.stars||[])])].sort()
+ a.aux34.spec=take(a.aux34.spec,v.aux34?.spec)
+ a.aux34.kit=take(a.aux34.kit,v.aux34?.kit)
+ a.aux34.degree={...v.aux34?.degree,...a.aux34.degree}
+ for(let k of ['reader15','reader13000'])for(const [id,r] of Object.entries(v[k]||{})){
+ const m=a[k][id]||{};a[k][id]={...r,...m,answers:{...r.answers,...m.answers},submitted:!!(r.submitted||m.submitted)}
+ }
+ for(let [k,n] of Object.entries(v.wrong||{}))if(!a.log['0'+k]||a.log['0'+k].bad)a.wrong[k]=Math.max(n,a.wrong[k]||0)
+ return a
+}
+function panel(){
+ popup('登录与进度备份','<div style="line-height:1.75"><p>词屿 3.4 · 本机已学 '+learn33().length+' 词</p><p data-wistatus>'+esc(notice|| (code?'本机已保存登录码，等待联网同步。':'当前仅保存在本机。'))+'</p>'+
+ (code?'<div class="flex"><button class="primary" data-wi="now">立即同步</button><button data-wi="show">查看登录码</button><button data-wi="leave">退出并保留本机记录</button></div><p id="wiSecret"></p>':
+ '<p>第一次使用？请在有学习记录的设备上创建登录码。另一台设备输入同一个码，合并两边的记录。</p><button class="primary" data-wi="new">创建登录码并同步</button><p>已有登录码或旧版配对码</p><input style="width:100%;font-size:16px" autocomplete="off" type="password" id="wiCode" placeholder="粘贴 32 位登录码"><button class="primary" data-wi="join">登录并合并进度</button>')+
+ '<p>学过的词、错题、每日任务、收藏、双向选词、专项答题和比较级记录会加密同步。请在各设备升级后使用。登录码相当于密码，请单独保管。共享设备退出后仍保留本机学习记录。</p><hr><h3>本地备份</h3><p>备份含本机课程进度和草稿，不含登录码。仅导入自己导出的文件。导入会合并学习记录，保留本机已有草稿。</p><div class="flex"><button data-wi="export34">导出备份</button><button data-wi="import34">导入旧进度</button></div></div>')
+}
+function archive34(){
+ const val={...s,aux34:aux34(),version34:34}
+ return JSON.stringify(val)
+}
+window.exportStatus34=ok=>status(ok?'备份已保存':'未保存备份，请重试')
+function export34(){
+ const str=archive34()
+ if(window.IsleSpeech?.backup){IsleSpeech.backup(str);return}
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([str],{type:'application/json'}));a.href=u;a.download='词屿进度-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)
+}
+function import34(){
+ let f=document.createElement('input');f.type='file';f.accept='application/json,.json';f.onchange=async()=>{
+ try{
+ const file=f.files[0];if(!file)return
+ if(file.size>4800000)throw Error()
+ const data=JSON.parse(await file.text(),safe34)
+ if(!data.days||!data.passed||!data.wrong||!data.positions||!data.custom||!Array.isArray(data.stars)||!Object.values(data.days).every(d=>Array.isArray(d.ids)&&d.ids.every(w=>typeof w==='string')))throw Error()
+ if(!confirm('合并此备份中 '+Object.keys(data.days).length+' 天的学习进度？只使用自己导出的文件。'))return
+ const next=merge(data)
+ for(const k of ['writing','sentenceDrafts','queues','positions','custom','localDays'])next[k]={...data[k],...s[k]}
+ let test=JSON.stringify({...s,...next})
+ if(test.length>4500000)throw Error()
+ extras34(next);Object.assign(s,next);normalizeGroups();initStudy();save();$('dialog').close();goto(13);toast('备份已合并，已学 '+learn33().length+' 词')
+ }catch{status('备份无法读取，请选词屿导出的 JSON 文件并检查容量。')}
+ };f.click()
+}
+
 function show(){
  let n=$('#wiSecret');if(!n)return
  n.innerHTML='在另一台设备输入此码，请勿公开。<input readonly style="width:100%;font-size:15px" value="'+code.match(/.{4}/g).join('-')+'"><button class="chip" data-wi="copy">复制配对码</button>'
@@ -1138,8 +1353,8 @@ async function sync(c=code,join=false){
  if(join){localStorage.setItem(key,c);code=c;panel()}
  let before=JSON.stringify(pack()),next=data?merge(data):pack(),json=JSON.stringify(next)
  if(before!==json){
-  Object.assign(s,next);localStorage.setItem(KEY,JSON.stringify(s))
-  if(page===13&&!$('dialog').open)dashboard()
+  extras34(next);Object.assign(s,next);localStorage.setItem(KEY,JSON.stringify(s))
+  if((page===13||page===18&&!$('.trainer34'))&&!$('dialog').open)dashboard()
  }
  if(!data||JSON.stringify(data)!==json){
   let iv=crypto.getRandomValues(new Uint8Array(12)),b=new Uint8Array(await u.encrypt({name:'AES-GCM',iv},aes,enc.encode(json)))
@@ -1151,7 +1366,7 @@ async function sync(c=code,join=false){
  last=json;status('进度已同步 · '+clockCN().slice(11,19))
  }catch(e){
  if(own!==code&&code!==c)return
- status(({secure:'请更新系统 WebView 后重试',retry:'其他设备刚更新，正在重新合并',missing:'配对码未找到，请先在原设备同步',size:'进度超过容量，请导出备份'})[e.message]||'进度未同步 · 本机已保留，请检查网络')
+ status(({secure:'请更新系统 WebView 后重试',retry:'其他设备刚更新，正在重新合并',missing:'登录码未找到，请先在原设备同步',size:'进度超过容量，请导出备份'})[e.message]||'进度未同步 · 本机已保留，请检查网络')
  if(e.message==='retry')setTimeout(()=>sync(),1200)
  }finally{busy=false;if(pending){pending=false;later()}}
 }
@@ -1161,12 +1376,12 @@ document.addEventListener('click',e=>{
  let el=e.target.closest('[data-wi]');if(!el)return
  e.stopImmediatePropagation()
  let k=el.dataset.wi
- if(k==='open')panel()
+ if(k==='export34')return export34();if(k==='import34')return import34();if(k==='open')panel()
  if(k==='show')show()
  if(k==='copy'){let i=$('#wiSecret input');i.select();try{if(document.execCommand('copy'))el.textContent='已复制'}catch{}}
  if(k==='now')sync()
- if(k==='new'&&!busy){let c=hex(crypto.getRandomValues(new Uint8Array(16)));localStorage.setItem(key,c);code=c;panel();show();sync()}
- if(k==='join'){let c=$('#wiCode').value.toLowerCase().replace(/[\s-]/g,'');if(!/^[0-9a-f]{32}$/.test(c))return status('请检查配对码，共 32 位');sync(c,true)}
+ if(k==='new'&&!busy&&!code){let c=hex(crypto.getRandomValues(new Uint8Array(16)));localStorage.setItem(key,c);code=c;panel();show();sync()}
+ if(k==='join'){let c=$('#wiCode').value.toLowerCase().replace(/[\s-]/g,'');if(!/^[0-9a-f]{32}$/.test(c))return status('请检查登录码，共 32 位');sync(c,true)}
  if(k==='leave'&&!busy){code='';last='';localStorage.removeItem(key);status('已断开，保留本机进度');panel()}
 },true)
 document.addEventListener('close',e=>{if(e.target.tagName==='DIALOG'&&e.target.querySelector('[data-wistatus]')&&page===13)dashboard()},true)
@@ -1797,7 +2012,7 @@ function resolve15(token){
  return {base,lemma,entry:W(base)||W(lemma)}
 }
 function tokens15(t){
- return t.split(/([a-zA-Z]+(?:['’][a-zA-Z]+)*)/g).map((v,i)=>i%2?'<button type="button" class="tok15" lang="en">'+esc(v)+'</button>':esc(v)).join('')
+ return t.split(/([a-zA-Zé]+(?:['’][a-zA-Zé]+)*)/g).map((v,i)=>i%2?'<button type="button" class="tok15" lang="en">'+esc(v)+'</button>':esc(v)).join('')
 }
 function lookup15(el){
  if(page===22&&drill90&&!drill90.answered)drill90.help=true
@@ -1805,7 +2020,7 @@ function lookup15(el){
  clicked15={word,key:W(base)?base:lemma}
  document.querySelectorAll('.tok15.on').forEach(b=>b.classList.remove('on'));el.classList.add('on')
  const dict=page===23?sense13:sense15
- const gloss=Object.hasOwn(dict,base)&&(!el.closest('#out15')||!entry)?dict[base]:entry?.[2]
+ const gloss=Object.hasOwn(defs33,base)?defs33[base]:Object.hasOwn(dict,base)&&(!el.closest('#out15')||!entry)?dict[base]:entry?.[2]||sense13[base]||sense15[base]
  let pane=$('#dict15')
  if(!pane){pane=document.createElement('div');pane.id='dict15';$('main').appendChild(pane)}
  pane.innerHTML='<div class="row"><strong>'+esc(word)+'</strong><small>'+esc(entry?.[1]||'')+'</small>'+btn('e15:hear','发音','volume-2','chip')+btn('e15:dismiss','','x','chip','关闭释义')+'</div><div>'+esc(gloss||'离线词库暂未收录这个词形')+(word.toLowerCase().endsWith("'s")?' · 所有格表示“……的”':'')+'</div>'+(entry?'<div class="row"><small>'+(gloss===entry[2]?'':esc(lemma===base?'词典释义':('原形 '+lemma))+' · '+esc(entry[2]))+'</small>'+btn('e15:star',s.stars.includes(clicked15.key)?'已收藏':'收藏','star','chip')+'</div>':'')
@@ -2133,7 +2348,7 @@ function translationAction(cmd,k){
   if(!items.length)return toast(cmd==='bad'?'当前范围没有互译错词':'请换一个练习范围')
   let pool=topic===3?verbs.map(x=>x[3]):Object.values(syllabus).flatMap(a=>a.words.map(w=>W(w)[2]))
   translation={items:shuffled(items).sort((a,b)=>a.rank-b.rank||a.time-b.time).slice(0,10),pool,i:0,score:0}
-  return translationAsk()
+  return open34("known",lessonDay(),"cn",translation.items)
  }
  let t=translation
  if(!t)return
@@ -3004,7 +3219,77 @@ function source32(t){
  if(Object.prototype.hasOwnProperty.call(more32,name))return './extra32/'+more32[name]+'.mp3'
 }
 function localSound(t){return !!source32(t)}
-load();goto(13)
+const cases33=[
+['13000','社区维修站',
+'A Second Life for a Lamp',
+'When a lamp failed, Mira used to buy a new one. She first learned of the event from a notice inviting residents to bring broken household items to a repair café. The event was held in a school hall on the first Saturday of each month. Visitors paid nothing, though they could leave a donation.\nMira expected to drop off her lamp and collect it later. Instead, a volunteer invited her to sit beside him. Before touching the lamp, he asked when it had stopped working. That question reminded her of a recent move. The fault turned out to be a loose connection.\nThe lamp worked again in fifteen minutes, but Mira stayed until noon. She enjoyed watching strangers exchange skills. Six months later, she returned as a volunteer. She still knew little about electricity, but she could show people how to mend a coat. The organizer measured success by the number of people who returned to teach, rather than the number of objects repaired.',
+['The café opened every weekend.|B|first Saturday 指每月一次','Visitors could choose whether to pay.|A|donation 是自愿捐赠','Mira first heard about the event on the radio.|B|她看到了告示','The café was founded by a teacher.|C|地点在学校，未说明创办人','Mira thought she could leave her lamp there.|A|drop off 表示放下后离开','The volunteer asked about the problem first.|A|Before touching 表明先询问','Mira originally bought the lamp online.|C|未说明最初的购买渠道','Mira left as soon as the lamp worked.|B|她待到了中午','Mira eventually taught people to repair clothes.|A|mend a coat 指缝补外套','The organizer valued repaired objects more than returning teachers.|B|rather than 后面是次要指标'],
+'When the Bus Came Later',
+'For years, a factory bus left Hill Street at 6:40. Although the bus was nearly full, few workers from a nearby housing estate used it. Managers assumed they preferred driving. A survey revealed a different explanation. The first local bus from the estate reached Hill Street at 6:43. Missing the connection meant an expensive taxi ride.\nMoving the factory bus back ten minutes seemed simple. However, workers who already used it worried about arriving late. The company tested the change for a month and moved the final stop closer to the factory gate. That saved seven minutes of walking. As a result, most passengers reached their work stations almost as early as before.\nAfter the trial, fewer cars entered the parking area. The company kept the new timetable but refused to claim that the change alone explained the fall. A road near the factory had been closed for repairs during the same period.',
+['What had managers misunderstood?|Why some workers drove|Where the factory stood|How many buses they owned|When work ended|调查推翻了偏好开车的假设','What prevented workers from making the connection?|High ticket prices|A long walk home|A three-minute gap|A full parking area|比较两个发车到达时间','How did the company reduce the effect of the delay?|It hired drivers|It shortened the walk|It raised pay|It opened another gate|最后一站更近','Why was the company careful about its conclusion?|The survey was lost|The trial lasted a year|Workers refused to answer|Road repairs might also explain the result|另一个同时发生的变化','What is the best title?|A New Factory|A Small Change in Travel|The Cost of Building Roads|Why Everyone Drives|主线是班车时刻的调整'],
+'ACBDB',
+['① Before renting a room, decide how much you can spend each month. Include electricity and water as well as rent.','② Visit at different times. A street that seems quiet in the morning may be noisy after dark.','③ On the way to work, time the journey from the front door. A station nearby does not always mean a short trip.','④ Before signing anything, ask who will pay for repairs. Make sure the answer appears in writing.','⑤ On the day you move in, take dated photos of any damage. Send a copy to the owner and keep one yourself.'],
+'Testing the journey|Recording existing damage|Checking the neighborhood|Buying furniture|Setting a budget|Reading the agreement',
+'EC AFB','The budget should include|The street may become noisy|A nearby station does not guarantee|Responsibility for repairs should be|The owner should receive','put in writing|a copy of the photos|a short journey|water and electricity|a new key|after dark','DFCAB',
+'For years Ben kept a list of books he hoped to read. [26] Every time he looked at it, he felt further behind. One day he replaced the list with a small box. [27] He was free to choose among them each evening. At first he made himself finish every book. [28] So he introduced a new rule. If a book still failed to interest him after thirty pages, he could put it back. [29] In fact, he began to read more often. At the end of the year he no longer counted how many books he had finished. [30] Those conversations, he said, were the real reward.',
+'But this made reading feel like work.|Instead, he remembered the ideas he had shared with friends.|The list grew faster than he could read.|The box held just three books.|The library closed permanently.|He worried that this freedom would make him read less.','CDAFB',
+'At first, the market had no [31] place for shoppers to rest. Older customers often went [32] after buying only a few things. A shop owner decided to [33] a wooden bench near the entrance. It soon became a [34] meeting point. People who had never met began to [35] stories. Some visitors stayed [36] than before and returned more [37]. The owner did not [38] a rise in sales, but she noticed a clear [39] in the way customers treated each other. A simple seat had helped to [40] a sense of community.',
+'longer|change|build|home|popular|suitable|notice|share|often|place|narrowly|short','FDJEHAIGBC',
+'When I first tried my hand at [41] (teach), I thought a quiet class was a [42] (success) one. My [43] (student) rarely asked questions. One day I [44] (invite) them to write down their worries. Their answers were [45] (surprise). Many were afraid of [46] (make) mistakes. I began to use shorter tasks and gave them more time to think [47] (careful). Within two [48] (month), the room was [49] (noisy) than before, but everyone took part [50] (active).',
+'teaching|successful|students|invited|surprising|making|carefully|months|noisier|actively',
+'给朋友写一封英文邮件，邀请他参加周末的社区维修活动。说明时间地点、活动安排和参加理由。建议不少于 100 词。','Dear Tom,\nWould you like to join me at a repair event this Saturday? We will meet at the school gate at nine in the morning and walk to the hall together. You can bring the old radio you told me about. A volunteer will help us find out why it stopped working. I plan to take my coat because one of the buttons is missing. We can also help the organizers welcome visitors. I think this is a good chance to learn useful skills and meet our neighbors. Please let me know by Friday if you can come.\nYours,\nLi Hua'],
+['00015','成人学习与生活',
+'The Quiet Hour',
+'A year ago, a supermarket introduced a quiet hour after receiving a letter from a customer who found shopping exhausting. During that hour, music stopped, lights were turned down and staff avoided unnecessary announcements. The doors remained open to everyone.\nThe manager initially chose Tuesday morning because the store was usually less crowded then. Letters soon arrived from people who were at work at that time. Instead of moving the original session, the store introduced another on Thursday evening. It trained workers to offer help without insisting on a conversation.\nSales during these hours changed little. Yet customers reported that they could make decisions without feeling rushed. Some even came from other towns. When another branch asked whether the idea was worth copying, the manager suggested speaking to local shoppers before choosing a time. A timetable that suited one neighborhood might not suit another.',
+['The idea began with a customer letter.|A|首句说明起因','The store switched off all its lights.|B|turned down 是调暗','Only invited shoppers could enter.|B|open to everyone','Tuesday mornings were generally less busy.|A|less crowded 对应 less busy','The letter writer worked on Tuesday.|C|后来的信件没有说明首位写信者的工作','The Thursday session replaced the Tuesday one.|B|another 表示新增','Staff learned to respect shoppers who preferred silence.|A|without insisting 表示不强求交谈','Every visitor lived nearby.|B|有人来自外地','Sales doubled during quiet hours.|B|changed little 几乎不变','The other branch introduced the same timetable.|C|只写了咨询，未写实施结果'],
+'A Notebook at Work',
+'When Luis became a hotel receptionist, his trainer gave him a notebook. He expected a list of useful phrases. Instead, each page was blank. At the end of every shift, he was to write about a question he had found hard to answer and what he would do differently next time.\nAt first Luis copied entire conversations. His trainer pointed out that a record was only useful if he could find the important part quickly. Luis began to divide each page into three columns: the problem, his response and a better response. He left out names and room numbers.\nOne evening a guest asked for a quiet place to make a call. Luis remembered a similar request and offered a small meeting room. The guest thanked him. Later he added a new note: check whether the room is available before promising it. For Luis, even an apparently successful exchange was worth examining.',
+['What surprised Luis at first?|His short shift|The empty notebook|The size of the hotel|The number of guests|blank 指空白','Why did the trainer suggest a change?|To save paper|To learn more names|To find key details quickly|To improve handwriting|第二段 quickly','What did Luis leave out?|Personal details|Better responses|Difficult questions|His own replies|姓名和房号','What did the guest need?|A larger bedroom|A new telephone|A train ticket|Somewhere quiet to talk|第三段首句','What did Luis learn from the final exchange?|Guests dislike questions|Success can still offer lessons|Every room is available|Notes should be long|末句说明成功也值得反思'],
+'BCADB',
+['① A community garden began on a piece of unused land. Neighbors first removed rubbish and tested the soil.','② Instead of giving everyone an equal plot, the group reserved wider paths so that people using wheelchairs could reach the plants.','③ Water was expensive. Members placed large barrels under the roof to collect rain for dry weeks.','④ As the harvest grew, members sent extra vegetables to a local kitchen that served free meals.','⑤ In winter the garden was quiet. Members met indoors to compare notes and decide what to plant the following spring.'],
+'Saving water|Planning for next year|Sharing the harvest|Preparing the land|Making access easier|Selling flowers','DEACB','Neighbors tested|Wide paths were designed for|The barrels collected|The kitchen received|In winter members discussed','extra vegetables|rainwater|people using wheelchairs|new houses|the soil|future planting','ECBAF',
+'Starting a running group sounded easy. [26] On the first morning, the fastest runners disappeared around a corner while the others fell behind. [27] The following week we tried a different route. It was a short circle around a lake. [28] We also agreed to spend the last ten minutes walking together. [29] Several friendships began during those walks. Today we still meet every Sunday. [30] What matters is that everyone has someone to come back to.',
+'Nobody keeps a record of speed anymore.|That gave us time to talk.|In practice, our different speeds caused trouble.|We decided to sell our bicycles.|Some went home without seeing the group again.|Everyone could complete as many circles as they wished.','CE FBA',
+'Many adults return to school because they want to [31] their careers. Finding time is often the greatest [32]. A weekly plan can help, but it must be [33] enough to allow for changes. One student keeps a book in her bag so she can [34] while waiting for a bus. Another records short notes and listens to them on the [35] home. Both students set [36] goals instead of trying to finish a whole course in a week. They also [37] their progress every Friday. When a plan fails, they look for the [38] and try a different [39]. Small changes can make a lasting [40].',
+'way|method|read|flexible|reason|review|difference|advance|careless|challenge|small|silently','HJ DCAKFEBG',
+'The town library was [41] (build) in 1980. For many [42] (year), it closed at five. Last autumn a group of [43] (work) parents asked for a [44] (late) closing time. The library [45] (agree) to stay open on Fridays. The change was [46] (wide) welcomed. More [47] (family) came to borrow books, and children enjoyed [48] (read) together. The number of visitors has [49] (rise) steadily since then. The staff are now considering [50] (open) on Sundays.',
+'built|years|working|later|agreed|widely|families|reading|risen|opening',
+'以 Learning in My Free Time 为题写一篇英语短文，介绍自己的时间安排、学习方法及收获。建议不少于 100 词。','I work during the day, so I have to make good use of my free time. I usually spend twenty minutes reading English before breakfast. On my way to work, I listen to a short story. In the evening, I write down three sentences about my day. I used to make long lists of words, but I often forgot them the next morning. Now I put each new word in a sentence and review it at the weekend. This simple habit helps me remember more words. I also feel more confident when I speak to visitors at work.']]
+
+
+function plus33(i){
+ const extra=[]
+ if(!i)for(const [code,sheets] of [['13000',readings13],['00015',readings15]])for(const [date,title,url,lines,qs] of sheets){
+  extra.push({name:code+' · '+date+' · '+title+'（真题改编）',rows:qs.map(([q,a,n,why],j)=>({id:'past'+code+date+'-'+j,q,a,why,passage:title+'\n'+lines.map(l=>l[0]).join('\n\n'),hint:'对照第 '+n+' 段，注意原文没有提及的细节。',choices:['正确 True','错误 False','未提及 Not Given']}))})
+ }
+ for(const [code,title,t,p,jdg,t2,p2,mc,ans,paras,opts,ak,qs,match,mk,fill,fo,fk,words,wo,wk,forms,fa,prompt,model] of cases33){
+ const rows=[],add=(q,a,passage,choices,why,hint)=>rows.push({id:'new'+code+'-'+i+'-'+rows.length,q,a,passage,choices,why,hint})
+ const seq=(key,n)=>key.replace(/ /g,'')[n]
+ if(i===0)jdg.forEach(x=>{const [q,a,why]=x.split('|');add(q,a,t+'\n'+p,['正确 True','错误 False','未提及 Not Given'],why,'区分与原文矛盾和原文未说。')})
+ if(i===1)mc.forEach((x,n)=>{let [q,...o]=x.split('|'),why=o.pop();add(q,ans[n],t2+'\n'+p2,o,why,'先找题干关键词，再对照原文中的同义表达。')})
+ if(i===2)paras.forEach((_,n)=>add('为第 '+(n+1)+' 段选择标题',seq(ak,n),paras.join('\n'),opts.split('|'),'本段的核心是 '+opts.split('|')[examLetters.indexOf(seq(ak,n))],'先读每段首句和末句。'))
+ if(i===2)qs.split('|').forEach((x,n)=>add(x+' …',mk[n],paras.join('\n'),match.split('|'),x+' '+match.split('|')[examLetters.indexOf(mk[n])]+'.','检查主谓搭配与原文细节。'))
+ if(i===3||i===4){
+ const [body,op,key,start]=i===3?[fill,fo,fk,26]:[words,wo,wk,31]
+ const hints=i===3?(code==='13000'?['后文 further behind 暗示书单越积越长','them 指代三本书','强迫读完让阅读像工作','In fact 引出与担心相反的结果','Those conversations 呼应和朋友分享']:['下句快慢分化解释困难','掉队后有人直接回家','环形路线允许自由选圈数','一起走路创造交谈时间','末句强调陪伴，速度不重要']): (code==='13000'?['修饰 place 用形容词','go home 回家','place 作动词，放置','形容聚会地点受欢迎','share stories 分享故事','than 提示比较级','more often 更频繁','notice a rise 注意到增长','a change in 方面的转变','build a sense of 建立某种意识']:['advance a career 促进事业发展','greatest 后面接名词，指挑战','flexible enough 足够灵活','等车时看书','on the way home 在回家路上','与一周学完整门课对比','review progress 回顾进度','look for the reason 找原因','try a different method 换种方法','make a difference 产生影响'])
+ hints.forEach((why,n)=>add('填入第 '+(n+start)+' 空',seq(key,n),body,op.split('|'),why,i===3?'检查指代和转折关系。':'先判断缺的词性，再看固定搭配。'))
+ }
+ if(i===5)fa.split('|').forEach((a,n)=>add('第 '+(41+n)+' 空',a,forms,null,(code==='13000'?['at 是介词，接动名词','修饰 one 用形容词','多人用复数','过去发生的动作加 d','形容答案令人惊讶','of 后接动名词','修饰 think 用副词','two 后用复数','than 前用比较级','修饰 took part 用副词']:['was 后接过去分词构成被动','many 后接复数','working parents 在职父母','更晚，比较级','过去时加 d','修饰 welcomed 用副词','辅音加 y 变 ies','enjoy 后接动名词','has 后接过去分词','consider 后接动名词'])[n],'看空格前后的限定词、时态和搭配。'))
+ if(i===6)add('按题意写作','',prompt,null,model,'先写主题句，再写两件具体的事，最后收尾。')
+ if(rows.length)extra.push({name:code+' · 原创模拟 · '+title,rows})
+ }
+ return extra
+}
+function quick33(){
+ return '<section class="box hub33"><h2>随时复习</h2><p>已学 '+learn33().length+' 词 · 错词优先，每组最多 20 词</p><div class="grid100"><button data-way="cn">看中文选英文</button><button data-way="en">看英文选中文</button><button data-a="p:17">动词三态</button><button data-g="test">比较级与最高级</button><button data-hundred="phrases" data-n="'+lessonDay()+'">固定搭配 · 160 条</button><button data-a="p:3">我的错题</button></div></section>'
+}
+function learn33(){
+ const visited=Object.values(s.days).flatMap(d=>d.ids||[])
+ const extra=Object.keys(s.log).filter(k=>k[0]==='0'&&s.log[k].count).map(k=>k.slice(1))
+ return [...new Set([...knownWords(),...(window.studied33?.()||[]),...Object.keys(s.choice33||{}),...visited,...extra,...Object.keys(s.wrong)])].filter(k=>W(k)?.[2])
+}
+const defs33={"anymore": "不再", "apparently": "看起来；似乎", "ation": "名词后缀", "bestseller": "畅销书", "bigger": "更大的", "built": "建造（build 的过去式或过去分词）", "caf": "咖啡馆", "café": "咖啡馆", "carefully": "仔细地", "cheaply": "便宜地", "chose": "选择（choose 的过去式）", "closer": "更近", "copied": "抄写；复制", "coworkers": "同事们", "d": "词尾字母 d", "differently": "以不同方式", "drew": "画；吸引（draw 的过去式）", "e": "字母 e", "easier": "更容易的", "ed": "过去式或过去分词后缀", "er": "比较级或表示人的后缀", "es": "复数或第三人称单数词尾", "faster": "更快", "fastest": "最快", "fewer": "数量更少", "ful": "形容词后缀，充满……的", "gave": "给（give 的过去式）", "given": "给出的；给定的", "greatest": "最大的", "grew": "成长；变得（grow 的过去式）", "haven't": "还没有", "hua": "华（人名）", "knew": "知道（know 的过去式）", "known": "已知的；知名的", "kondo": "近藤（姓）", "larger": "更大的", "led": "带领；导致", "lena": "莉娜（人名）", "li": "李（姓）", "luis": "路易斯（人名）", "manageable": "能应付的", "marie": "玛丽（人名）", "meant": "意味着", "met": "遇见（meet 的过去式）", "mia": "米娅（人名）", "mira": "米拉（人名）", "misunderstood": "误解了", "nina": "妮娜（人名）", "older": "年龄更大的；更旧的", "quieter": "更安静的", "rosa": "罗莎（人名）", "rosa's": "罗莎的", "s": "字母 s；常见词尾", "seen": "看见（see 的过去分词）", "sent": "送出；发送", "shorter": "更短的", "silently": "轻声地；默默地", "stood": "站立；位于", "taught": "教（teach 的过去式或过去分词）", "tom": "汤姆（人名）", "tried": "尝试了", "unused": "未使用的", "walkers": "步行者", "wheelchairs": "轮椅", "wider": "更宽的", "y": "字母 y", "mend": "修补", "fault": "故障；过错", "estate": "住宅区；地产", "loose": "松动的", "suitable": "合适的", "barrels": "桶", "plot": "小块土地；情节", "exhausting": "令人疲惫的", "shift": "轮班；转变", "ben": "本（人名）", "not": "没有；不", "don't": "不", "i'm": "我是", "i": "我", "a": "一；一个", "an": "一；一个", "the": "这；那（定冠词）", "ng": "未提及", "station": "车站；岗位", "bode": "博德（人名）", "grace": "格蕾丝（人名）；优雅", "bond": "邦德（人名）；纽带", "working": "工作中的；有工作的", "advance": "推进；使发展", "download": "下载", "heard": "听见；听说（hear 的过去式或过去分词）", "narrowly": "勉强地；狭窄地"}
+load(s.book,null,null,true,null,true);goto(13)
 
 
 document.getElementById('intro').remove()
