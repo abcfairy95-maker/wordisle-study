@@ -1,4 +1,4 @@
-const key='isle-online-34.1'
+const key='isle-online-34.2'
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{

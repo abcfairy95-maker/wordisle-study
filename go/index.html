@@ -203,7 +203,12 @@ button.sp34{vertical-align:middle;display:inline-flex;align-items:center;justify
 #dia34 article b,#dia34 article strong{display:block;color:var(--t-green);font-size:20px;margin:3px 0}
 @media(max-width:620px){.options34{grid-template-columns:1fr}.trainer34 .option34{min-height:55px;padding:10px 13px}.modes34{grid-template-columns:1fr 1fr}.face34{padding:15px 10px}#pan32{height:calc(100dvh - 265px)}}
 @media print{@page{size:A4 landscape;margin:9mm}body.print34>*:not(#grove),body.print34 #grove .gBar,body.print34 #gPage>*:not(#pan32){display:none!important}body.print34,body.print34 #grove,body.print34 #pan32,body.print34 .gWrap,body.print34 #gPage{display:block!important;position:static!important;height:auto!important;max-height:none!important;width:auto!important;padding:0!important;margin:0!important;overflow:visible!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-</style><body><style>
+</style><style>/* final34 */
+body #grove #gPage #dia34 h2{color:var(--t-text)!important;background:var(--t-mint)!important;border:2px solid var(--t-green)!important;line-height:1.25!important}
+body .trainer34 .option34{justify-content:flex-start!important;text-align:left!important}
+body .trainer34 .option34 span{text-align:left}
+@media(max-width:620px){body .trainer34 #fb34:empty{min-height:0;margin:6px 0}.options34{gap:8px}.trainer34 .face34 h2{margin:8px 0}}
+@media print{body.print34 #grove #gPage #dia34 h2{color:#142939!important;background:#e6eef5!important}body.print34 #dia34{color:#172933!important;background:white!important}body.print34 #dia34 article{background:#f2f6f9!important}body.print34 #dia34 article b,body.print34 #dia34 article strong{color:#245572!important}}</style><body><style>
 :root{--t-bg:#eaeaf3;--t-paper:#fffefa;--t-green:#625684;--t-mint:#e7e1f2;--t-line:#d6d0e2;--t-text:#342e46}
 body:not(.night) button:not(:disabled):not(.wrong):not(.bad):not(.correct):not(.good){border-color:var(--t-line)!important;background:var(--t-paper)!important;color:var(--t-green)!important}
 body:not(.night) :is(button.primary,button.on,button.active,button[data-g="test"],button[data-g="read"],button[aria-pressed=true],.wi100 button:first-child):not(:disabled):not(.bad):not(.good){background:var(--t-green)!important;color:white!important}
@@ -370,13 +375,13 @@ if(mobile){palette(+get('tone')||0);document.getElementById('gStart').innerHTML=
 <script>
 function slow30(){var a=document.getElementById('load30');if(a)a.textContent='完整练习尚未打开。可以展开下方课程，或切换备用网址。'}
 setTimeout(slow30,6500)
-</script><script defer src="./study29.js?v=34" onerror="slow30()"></script><script>(function(){
+</script><script defer src="./study29.js?v=341" onerror="slow30()"></script><script>(function(){
  if(!window.isSecureContext||!('serviceWorker' in navigator))return;
  try{navigator.serviceWorker.register('./sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(r){
  var base=r.scope;
  if(!window.caches)return;
- return caches.open('isle-online-34.1').then(function(c){
- var files=['./index.html','./study29.js?v=34'];
+ return caches.open('isle-online-34.2').then(function(c){
+ var files=['./index.html','./study29.js?v=341'];
  return Promise.all(files.map(function(k){return c.match(base+k).then(function(x){if(!x)return c.add(base+k)})})).then(function(){
  var note=document.getElementById('wiNote');if(note)note.textContent='本机已缓存手机课程，可在此浏览器离线复习。';
  });
